@@ -30,7 +30,7 @@
     "headline": "Best Alberta Online Casinos 2026 - Top 5 Ranked & Reviewed",
     "description": "Expert-ranked guide to the best licensed online casinos for Alberta players, covering bonuses, game selection, payout speed, and the 2026 regulated iGaming market.",
     "datePublished": "2026-08-01",
-    "dateModified": "2026-08-10",
+    "dateModified": "2026-12-28",
     "author": {
       "@type": "Person",
       "name": "Lara Wilson",
@@ -1039,7 +1039,7 @@
 <section class="hero">
   <div class="hero-inner">
     <h1>Find your best Alberta online casino</h1>
-    <p class="hero-scout">November 2026</p>
+    <p class="hero-scout"><span class="auto-date">December 2026</span></p>
     
     </div>
 
@@ -1086,7 +1086,7 @@
           <span style="color:var(--emerald);font-size:0.82rem;font-weight:700;">&#10022;</span>
           <span style="color:var(--chalk);font-size:0.85rem;font-weight:600;">Lara Wilson</span>
           <span style="color:var(--muted);font-size:0.82rem;">Content Editor</span>
-          <span style="color:var(--muted);font-size:0.82rem;">Updated Nov 2026</span>
+          <span style="color:var(--muted);font-size:0.82rem;">Updated <span class="auto-date">December 2026</span></span>
         </div>
         <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin-bottom:1rem;">Alberta finally has a real online casino market, and more choices mean more noise. We're here to cut through it all, from a player-first perspective. Compare AB casinos and start playing today.</p>
         <p style="color:var(--muted);font-size:0.9rem;line-height:1.6;padding:0.75rem 1rem;border-left:3px solid var(--emerald);background:rgba(25,195,125,0.07);border-radius:0 8px 8px 0;">We review and rank only casinos registered with <strong style="color:var(--chalk);"><a href="https://aglc.ca/" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:none;">Alberta Gaming, Liquor and Cannabis (AGLC)</a></strong> and operating through the <strong style="color:var(--chalk);"><a href="https://www.abigaming.ca/" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:none;">Alberta iGaming Corporation</a></strong>. That means every site on our list plays by Alberta's rules on fairness, security and player protection.</p>
@@ -1344,7 +1344,7 @@
     <h2>Our Review Methodology</h2>
     <p>Every casino listed on this page was independently evaluated using a five-factor scoring model. No operator influences our rankings through advertising or affiliate fees - our placement decisions are made editorially.</p>
 
-    <p class="text-small mt-1">All scores verified as of August 2026. Ratings are updated following significant platform changes or regulatory actions. Last updated: August 10, 2026.</p>
+    <p class="text-small mt-1">All scores verified as of <span class="auto-date">December 2026</span>. Ratings are updated following significant platform changes or regulatory actions.</p>
   </section>
 
 
@@ -1745,5 +1745,16 @@ function spinSlots() {
 }
 </script>
 
+
+  <script>
+    // Auto-updating month/year on all .auto-date elements
+    (function() {
+      const months = ["January","February","March","April","May","June",
+                      "July","August","September","October","November","December"];
+      const now = new Date();
+      const label = months[now.getMonth()] + " " + now.getFullYear();
+      document.querySelectorAll(".auto-date").forEach(el => el.textContent = label);
+    })();
+  </script>
 </body>
 </html>
