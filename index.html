@@ -1080,7 +1080,7 @@
     <!-- ════ PAGE INTRO - Casino.org style ════ -->
     <div style="display:flex;align-items:flex-start;gap:2rem;margin-bottom:1.5rem;flex-wrap:wrap;">
       <div style="flex:1;min-width:280px;">
-        <h1 style="font-family:var(--font-head);font-weight:800;font-size:2rem;color:var(--chalk);letter-spacing:-0.03em;line-height:1.2;margin-bottom:0.75rem;">Best online casinos in Alberta this November</h1>
+        <h1 style="font-family:var(--font-head);font-weight:800;font-size:2rem;color:var(--chalk);letter-spacing:-0.03em;line-height:1.2;margin-bottom:0.75rem;">Best online casinos in Alberta this <span class="auto-date-month">December</span></h1>
         <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;flex-wrap:wrap;">
           <div style="width:32px;height:32px;border-radius:50%;background:var(--emerald);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:800;color:var(--felt-black);flex-shrink:0;">LW</div>
           <span style="color:var(--emerald);font-size:0.82rem;font-weight:700;">&#10022;</span>
@@ -1754,6 +1754,7 @@ function spinSlots() {
       const now = new Date();
       const label = months[now.getMonth()] + " " + now.getFullYear();
       document.querySelectorAll(".auto-date").forEach(el => el.textContent = label);
+      document.querySelectorAll(".auto-date-month").forEach(el => el.textContent = months[now.getMonth()]);
     })();
   </script>
 </body>
