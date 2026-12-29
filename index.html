@@ -1060,6 +1060,10 @@
       transition: border-color 0.15s, background 0.15s;
     }
     .finder-btn:hover { border-color: var(--emerald); background: rgba(25,195,125,0.08); }
+  
+    .table-wrap th:last-child, .table-wrap td:last-child { white-space: nowrap; min-width: 6.5rem; }
+    .table-wrap { overflow-x: auto; }
+
   </style>
 </head>
 
@@ -1156,7 +1160,7 @@
             <th>Min. Deposit</th>
             <th>Games</th>
             
-            <th>Withdrawal Speed</th>
+            <th>Payout Speed</th>
           </tr>
         </thead>
         <tbody>
@@ -1167,7 +1171,7 @@
             <td><a class="cta-small gold-cta" href="https://www.jackpotcitycasino.com/canada/" target="_blank" rel="nofollow noopener">Visit Site</a><br><a href="/review/jackpot-city-ab/" style="font-size:0.75rem;color:var(--emerald);text-decoration:none;display:block;text-align:center;margin-top:0.3rem;">Read review</a></td>
             <td>$10</td>
             <td>1,500+</td>
-            <td>1 hour - 3 days</td>
+            <td>1hr-3 days</td>
           </tr>
           <tr>
             <td colspan="2"><div class="tbl-logo-card"><img class="tbl-logo-card__img" src="logos/draftkings.jpg" alt="DraftKings" /></div></td>
@@ -1415,7 +1419,7 @@
         { label:'Our Score',         key:'score' },
         { label:'Games',             key:'games' },
         { label:'Min. Deposit',      key:'deposit' },
-        { label:'Withdrawal Speed',  key:'speed' },
+        { label:'Payout Speed',  key:'speed' },
         { label:'Best For',          key:'bestfor' }
       ];
       function updateMatchup() {
