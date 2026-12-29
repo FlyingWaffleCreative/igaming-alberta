@@ -1224,81 +1224,138 @@
   
   <!-- ════ TOP PAYING SLOTS ════════════════════════════════════════ -->
   
-  <!-- ════ FIND MY CASINO ════════════════════════════════════════ -->
+<!-- ════ FIND MY CASINO - 5 QUESTION THIS OR THAT ═══════════════ -->
   <section id="casino-finder" style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--line);">
-    <h2 style="font-family:var(--font-head);font-weight:800;font-size:1.3rem;color:var(--chalk);margin-bottom:0.3rem;letter-spacing:-0.02em;">&#129504; Find Your Casino - 3 Quick Questions</h2>
-    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.25rem;">Answer three questions and we'll point you to the right pick.</p>
+    <h2 style="font-family:var(--font-head);font-weight:800;font-size:1.3rem;color:var(--chalk);margin-bottom:0.3rem;letter-spacing:-0.02em;">&#129504; Find Your Casino</h2>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.25rem;">5 quick choices. We'll match you to your best Alberta casino.</p>
 
-    <div id="finder-quiz" style="background:var(--deep-felt);border:1px solid var(--line);border-radius:16px;padding:1.5rem;">
+    <div id="finder-quiz" style="background:var(--deep-felt);border:1px solid var(--line);border-radius:16px;padding:1.5rem 1.75rem;">
 
-      <div class="finder-step" id="step-1">
-        <p style="font-family:var(--font-head);font-weight:700;color:var(--chalk);margin-bottom:1rem;">1. What matters most to you?</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
-          <button class="finder-btn" onclick="finderAnswer(1,'slots')">&#127920; Slots &amp; jackpots</button>
-          <button class="finder-btn" onclick="finderAnswer(1,'sports')">&#9917; Sports betting</button>
-          <button class="finder-btn" onclick="finderAnswer(1,'live')">&#127900; Live dealer tables</button>
-          <button class="finder-btn" onclick="finderAnswer(1,'both')">&#127381; Casino + sports combo</button>
+      <!-- Progress bar -->
+      <div style="margin-bottom:1.25rem;">
+        <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-bottom:0.4rem;">
+          <span id="q-label">Question 1 of 5</span>
+          <span id="q-pct">0%</span>
+        </div>
+        <div style="background:var(--line);border-radius:999px;height:4px;">
+          <div id="q-bar" style="background:var(--emerald);height:4px;border-radius:999px;width:0%;transition:width 0.3s;"></div>
         </div>
       </div>
 
-      <div class="finder-step" id="step-2" style="display:none;">
-        <p style="font-family:var(--font-head);font-weight:700;color:var(--chalk);margin-bottom:1rem;">2. How important is payout speed?</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
-          <button class="finder-btn" onclick="finderAnswer(2,'fast')">&#9889; I want it fast (same day)</button>
-          <button class="finder-btn" onclick="finderAnswer(2,'normal')">&#128336; A few days is fine</button>
-        </div>
+      <!-- Questions -->
+      <div id="q-container"></div>
+
+      <!-- Result -->
+      <div id="finder-result" style="display:none;text-align:center;padding:0.5rem 0;">
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem;">Based on your answers...</p>
+        <p style="font-family:var(--font-head);font-weight:800;font-size:1rem;color:var(--gold);margin-bottom:0.3rem;">&#127942; Your best match</p>
+        <p id="res-name" style="font-family:var(--font-head);font-weight:800;font-size:1.5rem;color:var(--chalk);margin-bottom:0.3rem;"></p>
+        <p id="res-reason" style="color:var(--muted);font-size:0.85rem;line-height:1.5;margin-bottom:1rem;max-width:360px;margin-left:auto;margin-right:auto;"></p>
+        <a id="res-link" href="#" class="casino-card__visit" target="_blank" rel="nofollow noopener" style="display:inline-block;margin-bottom:0.75rem;"></a>
+        <br><button onclick="resetFinder()" style="background:none;border:none;color:var(--muted);font-size:0.78rem;cursor:pointer;text-decoration:underline;margin-top:0.5rem;">Try again</button>
       </div>
 
-      <div class="finder-step" id="step-3" style="display:none;">
-        <p style="font-family:var(--font-head);font-weight:700;color:var(--chalk);margin-bottom:1rem;">3. How do you like to play?</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
-          <button class="finder-btn" onclick="finderAnswer(3,'mobile')">&#128241; Mostly on my phone</button>
-          <button class="finder-btn" onclick="finderAnswer(3,'desktop')">&#128187; Desktop or both</button>
-        </div>
-      </div>
-
-      <div id="finder-result" style="display:none;text-align:center;padding:1rem 0;">
-        <p style="font-family:var(--font-head);font-weight:800;font-size:1.1rem;color:var(--gold);margin-bottom:0.5rem;">&#127942; Our pick for you:</p>
-        <p id="finder-casino-name" style="font-family:var(--font-head);font-weight:800;font-size:1.4rem;color:var(--chalk);margin-bottom:0.4rem;"></p>
-        <p id="finder-casino-reason" style="color:var(--muted);font-size:0.88rem;margin-bottom:1rem;"></p>
-        <a id="finder-casino-link" href="#" class="casino-card__visit" target="_blank" rel="nofollow noopener" style="display:inline-block;">Visit Site</a>
-        <br><button onclick="resetFinder()" style="background:none;border:none;color:var(--muted);font-size:0.8rem;cursor:pointer;margin-top:0.75rem;text-decoration:underline;">Start over</button>
-      </div>
     </div>
 
-
-
     <script>
-      var finderAnswers = {};
-      function finderAnswer(step, val) {
-        finderAnswers[step] = val;
-        document.getElementById('step-' + step).style.display = 'none';
-        if (step < 3) {
-          document.getElementById('step-' + (step+1)).style.display = 'block';
-        } else {
-          showFinderResult();
-        }
+    var finderQs = [
+      {
+        q: "What matters more to you?",
+        a: [
+          { label: "&#127920; Slots &amp; casino games", scores: { jc:3, dk:0, mgm:1, b365:0, spin:2 } },
+          { label: "&#9917; Sports betting", scores: { jc:0, dk:3, mgm:2, b365:3, spin:0 } }
+        ]
+      },
+      {
+        q: "How do you mostly play?",
+        a: [
+          { label: "&#128241; On my phone", scores: { jc:3, dk:1, mgm:1, b365:1, spin:1 } },
+          { label: "&#128187; Desktop or both", scores: { jc:1, dk:2, mgm:3, b365:2, spin:2 } }
+        ]
+      },
+      {
+        q: "What matters more after a win?",
+        a: [
+          { label: "&#9889; Get my money fast", scores: { jc:3, dk:1, mgm:1, b365:3, spin:1 } },
+          { label: "&#127873; Bigger welcome bonus", scores: { jc:1, dk:2, mgm:2, b365:1, spin:2 } }
+        ]
+      },
+      {
+        q: "Pick your vibe:",
+        a: [
+          { label: "&#127900; Live dealer tables", scores: { jc:1, dk:0, mgm:2, b365:1, spin:3 } },
+          { label: "&#127381; Huge game library", scores: { jc:1, dk:1, mgm:3, b365:2, spin:1 } }
+        ]
+      },
+      {
+        q: "What seals the deal?",
+        a: [
+          { label: "&#128176; Low minimum deposit", scores: { jc:1, dk:3, mgm:1, b365:1, spin:1 } },
+          { label: "&#127942; Long track record", scores: { jc:3, dk:1, mgm:2, b365:2, spin:2 } }
+        ]
       }
-      function showFinderResult() {
-        var casinos = {
-          slots: { name: 'Jackpot City', reason: 'Top-rated mobile app, 100+ jackpot slots and 25+ years in the game.', link: 'https://www.jackpotcitycasino.com/canada/' },
-          sports: { name: 'DraftKings', reason: 'Same-game parlays, live in-play betting and a $5 min deposit.', link: 'https://www.draftkings.com/' },
-          live: { name: 'Spin Casino', reason: 'Evolution-powered live dealer tables and 700+ curated games.', link: 'https://www.spincasino.com/' },
-          both: { name: 'BetMGM', reason: "9,500+ games including game shows, plus a full sportsbook in one wallet.", link: 'https://www.betmgm.ca/en/sports' }
-        };
-        var pick = casinos[finderAnswers[1]] || casinos.slots;
-        document.getElementById('finder-casino-name').textContent = pick.name;
-        document.getElementById('finder-casino-reason').textContent = pick.reason;
-        document.getElementById('finder-casino-link').href = pick.link;
-        document.getElementById('finder-casino-link').textContent = 'Visit ' + pick.name;
-        document.getElementById('finder-result').style.display = 'block';
+    ];
+
+    var casinoMeta = {
+      jc:   { name:"Jackpot City",  reason:"Top-rated mobile slots, Visa fast-track cashouts and 25+ years of trust.", link:"https://www.jackpotcitycasino.com/canada/" },
+      dk:   { name:"DraftKings",    reason:"Full sportsbook with same-game parlays and the lowest min deposit on our list.", link:"https://www.draftkings.com/" },
+      mgm:  { name:"BetMGM",        reason:"9,500+ games including live game shows, plus a combined casino and sportsbook.", link:"https://www.betmgm.ca/en/sports" },
+      b365: { name:"bet365",        reason:"Bet in-play, watch it live - and 2,000+ casino games alongside.", link:"https://www.bet365.com/" },
+      spin: { name:"Spin Casino",   reason:"Evolution-powered live dealer tables and a carefully curated 700+ game library.", link:"https://www.spincasino.com/" }
+    };
+
+    var scores = { jc:0, dk:0, mgm:0, b365:0, spin:0 };
+    var currentQ = 0;
+
+    function renderQ() {
+      var q = finderQs[currentQ];
+      var pct = Math.round((currentQ / finderQs.length) * 100);
+      document.getElementById("q-label").textContent = "Question " + (currentQ+1) + " of " + finderQs.length;
+      document.getElementById("q-pct").textContent = pct + "%";
+      document.getElementById("q-bar").style.width = pct + "%";
+
+      var html = '<p style="font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--chalk);margin-bottom:1rem;">' + q.q + '</p>';
+      html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">';
+      q.a.forEach(function(a, i) {
+        html += '<button class="finder-btn" onclick="pickAnswer(' + i + ')">' + a.label + '</button>';
+      });
+      html += '</div>';
+      document.getElementById("q-container").innerHTML = html;
+    }
+
+    function pickAnswer(i) {
+      var ans = finderQs[currentQ].a[i];
+      Object.keys(ans.scores).forEach(function(k) { scores[k] += ans.scores[k]; });
+      currentQ++;
+      if (currentQ < finderQs.length) {
+        renderQ();
+      } else {
+        showResult();
       }
-      function resetFinder() {
-        finderAnswers = {};
-        document.getElementById('finder-result').style.display = 'none';
-        for (var i = 2; i <= 3; i++) document.getElementById('step-'+i).style.display = 'none';
-        document.getElementById('step-1').style.display = 'block';
-      }
+    }
+
+    function showResult() {
+      document.getElementById("q-bar").style.width = "100%";
+      document.getElementById("q-label").textContent = "Done!";
+      document.getElementById("q-pct").textContent = "100%";
+      document.getElementById("q-container").innerHTML = "";
+      var best = Object.keys(scores).reduce(function(a,b) { return scores[a] >= scores[b] ? a : b; });
+      var c = casinoMeta[best];
+      document.getElementById("res-name").textContent = c.name;
+      document.getElementById("res-reason").textContent = c.reason;
+      document.getElementById("res-link").href = c.link;
+      document.getElementById("res-link").textContent = "Visit " + c.name;
+      document.getElementById("finder-result").style.display = "block";
+    }
+
+    function resetFinder() {
+      scores = { jc:0, dk:0, mgm:0, b365:0, spin:0 };
+      currentQ = 0;
+      document.getElementById("finder-result").style.display = "none";
+      renderQ();
+    }
+
+    renderQ();
     </script>
   </section>
 
