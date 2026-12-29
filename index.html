@@ -1041,6 +1041,25 @@
       h1 { font-size: 1.3rem !important; }
       .casino-card__visit { font-size: 0.85rem; padding: 0.5rem 1rem; }
     }
+  
+    /* ══ FIND MY CASINO QUIZ ══════════════════════════════════════ */
+    .finder-step { display: block; }
+    .finder-btn {
+      display: block;
+      width: 100%;
+      background: var(--felt-black);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: var(--chalk);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .finder-btn:hover { border-color: var(--emerald); background: rgba(25,195,125,0.08); }
   </style>
 </head>
 
@@ -1247,10 +1266,7 @@
       </div>
     </div>
 
-    <style>
-      .finder-btn { background:var(--felt-black); border:1px solid var(--line); border-radius:10px; padding:0.75rem 1rem; color:var(--chalk); font-family:var(--font-body); font-size:0.88rem; font-weight:600; cursor:pointer; text-align:left; transition:border-color 0.15s, background 0.15s; }
-      .finder-btn:hover { border-color:var(--emerald); background:rgba(25,195,125,0.08); }
-    </style>
+
 
     <script>
       var finderAnswers = {};
